@@ -1,29 +1,35 @@
-# סקיל עברית ל-Claude
+# hebrew-writing
 
-סקיל שגורם ל-Claude להוציא עברית נכונה: מסמכי Word ומצגות שלא יוצאים הפוכים ולא מסומנים כולם כשגיאת כתיב, עברית תקינה לפי האקדמיה, וניסוח שלא נשמע כמו AI או כמו תרגום. בשימוש הראשון Claude ישאל אתכם כמה שאלות ויבנה קובץ קול, כדי שהטקסטים ייכתבו כמו שאתם כותבים.
+A Claude skill for correct, natural Hebrew. Word documents and PowerPoint decks that don't come out reversed or with every word underlined as a spelling error, Hebrew that follows the rules of the Academy of the Hebrew Language, and wording that doesn't sound like AI or a translation. On first use, Claude asks you a few questions and builds a voice file, so the Hebrew it writes sounds like you.
 
-## התקנה
+## Installation
 
-**באפליקציה או באתר של Claude:** קודם לוודא שבהגדרות, תחת Capabilities, מופעלת יצירה ועריכה של קבצים (Code execution). בלי זה סקילים לא עובדים. אחר כך, באזור הסקילים (Skills), להעלות את הקובץ `hebrew-writing.zip` כמו שהוא, בלי לפתוח אותו. את הקובץ מורידים מכאן: https://github.com/HadasLandesman/hebrew-writing/releases/latest
+**In the Claude app or on claude.ai:** First make sure Code execution and file creation is turned on in Settings, under Capabilities. Skills don't work without it. Then go to Customize > Skills, click +, choose Create skill, then Upload a skill, and upload `hebrew-writing.zip` as is, without unzipping it. Download the file here: https://github.com/HadasLandesman/hebrew-writing/releases/latest
 
-**ב-Claude Code:** פקודה אחת בטרמינל:
+On a Mac, Safari unzips downloaded files automatically. If you got a folder instead of a zip file, right-click it and choose Compress.
+
+**In Claude Code:** one command in the terminal:
 
 ```
 git clone https://github.com/HadasLandesman/hebrew-writing ~/.claude/skills/hebrew-writing
 ```
 
-או להעתיק ידנית את התיקייה `hebrew-writing` ל-`~/.claude/skills/`.
+Or copy the `hebrew-writing` folder into `~/.claude/skills/` yourself.
 
-## שימוש ראשון
+The skill was built and tested on Windows. It should also work on a Mac.
 
-בפעם הראשונה שתבקשו מ-Claude לכתוב משהו בעברית, הוא ישאל כ-10 שאלות קצרות. החשובה ביותר: להדביק 2-3 טקסטים שכתבתם בעצמכם. מזה הוא בונה את `voice.md`, מראה לכם אותו לאישור ושומר.
+## First use
 
-באפליקציה ובאתר אי אפשר לשמור קובץ בתוך סקיל שהועלה, אז Claude ייתן לכם את `voice.md` להורדה. הכי פשוט: להדביק את התוכן שלו בהגדרות, תחת Your Claude, בשדה Instructions (בממשק הישן: Account, בשדה Instructions for Claude). אפשר גם בהוראות של פרויקט. לא בזיכרון: Claude מנהל אותו בעצמו ועלול לקצר את הקובץ. בלי זה, הראיון יחזור בכל שיחה חדשה.
+The first time you ask Claude to write something in Hebrew, it asks about 11 short questions. The most important one: paste 2-3 texts you wrote yourself. From these it builds `voice.md`, shows it to you for approval and saves it.
 
-## מה בפנים
+In the app and on claude.ai, an uploaded skill can't save files, so Claude gives you `voice.md` to download. The simplest option is to paste its content in Settings, under Your Claude, in the Instructions field (in the older interface: Account, Instructions for Claude). Project instructions work too. Don't save it in memory: Claude manages memory itself and may shorten the file. Without one of these, the interview repeats in every new chat.
 
-- `SKILL.md` - הוראות ל-Claude: סדר העבודה, הגדרות כיווניות ושפה ל-Word, PowerPoint ו-PDF.
-- `references/voice-setup.md` - הראיון ובניית קובץ הקול.
-- `references/natural-writing.md` - איך עברית נשמעת אנושית: מילים, משפטים, מבנה וטון.
-- `references/hebrew-correctness.md` - כללי התקינות, כל כלל עם קישור לאקדמיה ללשון העברית.
-- `scripts/` - שלושה סקריפטים: תיקון קבצי Word, תיקון מצגות PowerPoint, ובדיקה של שניהם לפני מסירה (דורשים Python ו־`lxml`. באפליקציה ובאתר הם כבר מותקנים).
+## What's inside
+
+- `SKILL.md` - instructions for Claude: the order of work, and the direction and language settings for Word, PowerPoint and PDF.
+- `references/voice-setup.md` - the interview and how the voice file is built.
+- `references/natural-writing.md` - what makes Hebrew sound human: words, sentences, structure and tone.
+- `references/hebrew-correctness.md` - correctness rules, each with a link to the Academy of the Hebrew Language.
+- `scripts/` - three scripts: one fixes Word files, one fixes PowerPoint decks, and one checks both before delivery. They require Python and `lxml`, which are already installed in the Claude app and on claude.ai.
+
+The skill's own files are in Hebrew, because they cover Hebrew writing and the questions Claude asks you in Hebrew.
